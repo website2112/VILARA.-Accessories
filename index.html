@@ -5,9 +5,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>   VILARA. Accessories</title>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Alexandria:wght@300;500;700&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Alexandria:wght@400;700;700&display=swap"
     rel="stylesheet">
-    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <meta name="description" content="VILARA براند إكسسوارات ستانلس مطلي لونه ثابت. سلاسل وخواتم وأساور وحلقان بتصميمات شيك، اطلبي أونلاين والدفع عند الاستلام والتوصيل لكل محافظات مصر.">
 <meta name="keywords" content="اكسسوارات, ستانلس مطلي, سلاسل, خواتم, اساور, حلقان, VILARA, اكسسوارات بناتي">
 <meta name="robots" content="index, follow">
@@ -171,8 +171,8 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
       border-radius: 0px;
     }
      
@@ -180,8 +180,18 @@
 
 
     .item {
-      text-align: center
-    }
+    
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+ 
+}
+.item button {
+  margin-top: auto;
+}
+    
 
     .pic {
       aspect-ratio: 4/5;
@@ -414,7 +424,7 @@
   <rect x="10" y="10" width="180" height="180" rx="16"
         fill="none" stroke="var(--gold)" stroke-width="2" />
 </svg>
-<h1>لمسه صغيره تكمل طلنك</h1>
+<h1 style="font-weight: 400 !important ;">لمسه صغيره تكمل طلنك</h1>
 
 <a class="btn" href="#shop"> شوف المنتاجات</a>
 
@@ -450,6 +460,15 @@
       <div class="filters" id="filters"></div>
       <div class="grid" id="grid"></div>
     </section>
+    <button onclick="if(prompt('الباسورد')=='shahd_2008$')document.getElementById('add').style.display='block';else alert('الباسورد غلط')">دخول الأدمن</button>
+    <section id="add" style="display: none;">
+  <h2>إضافة منتج</h2>
+  <input id="pName" placeholder="اسم المنتج">
+  <input id="pPrice" type="number" placeholder="السعر">
+  <input id="pCat" placeholder="التصنيف">
+  <input id="pImg" placeholder="لينك الصورة">
+  <button id="addBtn">إضافة</button>
+</section>
 
 
     <section id="cart">
@@ -491,16 +510,16 @@
     <p>    تابع صفاحتنا علي مواقع التواصل الاجتماعي  </p>
     
   <a href="https://www.instagram.com/velara293" target="_blank" rel="noopener">
-    <img src="https://cdn.simpleicons.org/instagram/E4405F" width="32" alt="إنستجرام">
+    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v15/icons/instagram.svg" width="32" height="32" alt="إنستجرام">
      </a>
  
     
-      <a href="https://chat.whatsapp.com/BaODOTR9SDv2Est2YZ2nLl?s=sw&p=a&iam=2" target="_blank" rel="noopener">
-    <img src="https://cdn.simpleicons.org/whatsapp/25D366" width="32" alt="whatsapp">
+      <a href="https://whatsapp.com/channel/0029VbAOECDHgZWc3kH6i73n" target="_blank" rel="noopener">
+    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v15/icons/whatsapp.svg" width="32" height="32" alt="whatsapp">
   </a>
 
     <a href="https://www.tiktok.com/@velara.ex" target="_blank" rel="noopener" >
-    <img src="https://cdn.simpleicons.org/tiktok/000000" width="32" alt="tiktok">
+   <img src="https://cdn.jsdelivr.net/npm/simple-icons@v15/icons/tiktok.svg" width="32" height="32" alt="tiktok">
   
   </a>
 
@@ -642,6 +661,38 @@
     show("الكل");
     draw();
   </script>
+  <div id="products"></div>
+
+<script>
+  document.getElementById("addBtn").onclick = async () => {
+  const data = {
+    name: document.getElementById("pName").value,
+    price: document.getElementById("pPrice").value,
+    category: document.getElementById("pCat").value,
+    image: document.getElementById("pImg").value
+  };
+  await fetch("https://script.google.com/macros/s/AKfycbwKSMQgMYUUQ4UxQwDwjnsSOkCHgws_o8ekZ-0tC0-__83uPFIz4gvy3vDQNKWQQolY/exec", {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(data)
+  });
+  alert("تمت الإضافة");
+  location.reload();
+};
+fetch("https://script.google.com/macros/s/AKfycbwKSMQgMYUUQ4UxQwDwjnsSOkCHgws_o8ekZ-0tC0-__83uPFIz4gvy3vDQNKWQQolY/exec")
+  .then(res => res.json())
+  .then(data => {
+        data.forEach(p => {
+      products.push({
+        name: p.name,
+        price: Number(p.price),
+        cat: p.category,
+        img: p.image || "https://placehold.co/300x300?text=No+Image"
+      });
+    });
+    show("الكل");
+  });
+</script>
 </body>
 
 </html>
